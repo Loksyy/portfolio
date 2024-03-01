@@ -1,0 +1,47 @@
+h1 {
+    font-size: 55px;
+    font-family: Flamenco;
+}
+
+
+iframe {
+    border-radius: 12px;
+    width: 40%;
+    display: block;
+    margin: 0 auto;
+}
+
+
+img {
+    width: 40%;
+    float: middle;
+    display: block;
+    margin: 0 auto;
+}
+
+@media screen and (max-width: 600px) {
+    img {
+        width: 80%;
+        height: 50%;
+    }
+}
+
+em {
+    color: rgb(187, 179, 179);
+    text-align: center;
+    display: block;
+}
+
+p {
+    color: white;
+    font-family: Flamenco;
+    font-size: 25px;
+}
+
+a {
+    color: white;
+}
+
+a:visited {
+    color: white;
+}

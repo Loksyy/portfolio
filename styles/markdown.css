@@ -11,6 +11,11 @@ iframe {
     margin: 0 auto;
 }
 
+.video {
+    float: middle;
+    display: block;
+    margin: 0 auto;
+}
 
 img {
     width: 40%;
@@ -23,6 +28,13 @@ img {
     img {
         width: 80%;
         height: 50%;
+    }
+    .video {
+        width: 80%;
+        height: 50%;
+        float: middle;
+        display: block;
+        margin: 0 auto;
     }
 }
 

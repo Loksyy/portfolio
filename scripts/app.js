@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const contents = document.querySelectorAll('.content');
     const iframe = document.querySelector('iframe');
     const blogContent = document.getElementById('blog');
-    const homeContent = document.getElementById('home');
+
     let iframeReloaded = false;
     let articleListGenerated = false;
 
@@ -166,6 +166,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     showContent('home');
     setActiveLink(homeLink);
+
+    const siteLink = document.querySelector('nav a[href="#site"]');
+    siteLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActiveLink(siteLink);
+    });
 
     iframe.addEventListener('load', () => {
         iframeReloaded = false;

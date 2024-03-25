@@ -41,7 +41,7 @@ Preventing paranoia from occurring in our minds under these circumstances is fut
     width: 40%;
     float: middle;
     display: block;
-    margin: 0 4%;
+    margin: 0 2%;
     display: inline-block;
 }
 </style>

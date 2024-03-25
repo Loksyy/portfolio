@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hollowThoughtsHeader.textContent = 'Hollow Thoughts';
         blogContent.appendChild(hollowThoughtsHeader);
 
-        for (let i = 1; i <= 2; i++) { // +1 after each new article.md added
+        for (let i = 1; i <= 3; i++) { // +1 after each new article.md added
             const articleItem = document.createElement('li');
             const articleLink = document.createElement('a');
 

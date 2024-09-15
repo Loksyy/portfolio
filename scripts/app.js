@@ -171,7 +171,41 @@ document.addEventListener('DOMContentLoaded', function () {
     siteLink.addEventListener('click', (e) => {
         e.preventDefault();
         setActiveLink(siteLink);
+        const siteContent = document.getElementById('site');
+        siteContent.innerHTML = ''; 
+    
+        const sitesHeader = document.createElement('h1');
+        sitesHeader.textContent = 'Web content / Interesting stuff';
+        siteContent.appendChild(sitesHeader);
+
+        const siteList = document.createElement('ul');
+    
+        const websites = [
+            { name: 'A Message to the Future', url: 'https://worksthatwork.com/3/message-to-the-future/share/e8758f8c69f28bb2a0a1ff8d8a91196e' },
+            { name: 'The Last Question by Isaac Asimov', url: 'https://xpressenglish.com/our-stories/the-last-question/' },
+            { name: 'A digital museum of video game levels', url: 'https://noclip.website/' },
+            { name: 'All Tomorrows', url: 'http://marsh.speedrunwiki.com/Text/alltomorrows.pdf' },
+            { name: 'ALT236', url: 'https://www.youtube.com/@ALT236' },
+            
+        ];
+    
+        websites.forEach(site => {
+            const siteItem = document.createElement('li'); 
+            const siteLink = document.createElement('a');
+            
+            siteLink.setAttribute('href', site.url);
+            siteLink.setAttribute('target', '_blank'); 
+            siteLink.textContent = site.name;
+            
+            siteItem.appendChild(siteLink); 
+            siteList.appendChild(siteItem); 
+        });
+
+        siteContent.appendChild(siteList);
+    
+        fadeIn(siteContent);
     });
+    
 
     iframe.addEventListener('load', () => {
         iframeReloaded = false;

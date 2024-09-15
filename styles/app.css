@@ -67,25 +67,24 @@ nav a.active {
     margin-left: 25px;
 }
 
-/* Styles for blog section */
-#blog a {
+#blog a, #site a {
     font-size: 35px;
-    text-decoration: underline;
 }
 
-#blog .go-back-link {
+#blog .go-back-link, #site .go-back-link {
     font-size: 20px;
     line-height: 5;
     margin-bottom: 10px;
 }
 
-#blog li {
+#blog li, #site li {
     margin-bottom: 30px;
 }
 
-#blog ul {
+#blog ul, #site ul {
     list-style-type: none;
 }
+
 
 .fa-solid.fa-terminal {
     color: rgb(0, 255, 0);

@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
         hollowThoughtsHeader.textContent = 'Hollow Thoughts';
         blogContent.appendChild(hollowThoughtsHeader);
 
-        for (let i = 1; i <= 3; i++) { // +1 after each new article.md added
+        for (let i = 1; i <= 4; i++) { // +1 after each new article.md added
             const articleItem = document.createElement('li');
             const articleLink = document.createElement('a');
 
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
             { name: 'A digital museum of video game levels', url: 'https://noclip.website/' },
             { name: 'All Tomorrows', url: 'http://marsh.speedrunwiki.com/Text/alltomorrows.pdf' },
             { name: 'ALT236', url: 'https://www.youtube.com/@ALT236' },
-            
+            { name: 'Imad', url: 'https://imadr.me/'}
         ];
     
         websites.forEach(site => {

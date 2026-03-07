@@ -1,4 +1,4 @@
-/* General styles */
+
 body {
     background-color: black;
     color: rgb(187, 179, 179);
@@ -153,6 +153,5 @@ nav a.active {
     .iframe-container {
         padding-top: 100%;
         padding-bottom: 100%;
-        /* Adjust the aspect ratio for mobile devices */
     }
 }

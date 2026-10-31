@@ -1,3 +1,11 @@
+---
+title: "Digital solitude"
+date: 2024-02-29
+slug: digital-solitude
+description: ""
+tags: []
+draft: false
+---
 
 # Digital solitude
 

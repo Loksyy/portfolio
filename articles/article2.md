@@ -1,6 +1,11 @@
-# Empty.bsp
-
-## Published: 2024-03-20 
+---
+title: "Empty.bsp"
+date: 2024-03-20
+slug: empty-bsp
+description: ""
+tags: []
+draft: false
+---
 
 Valve has eternally left their mark in the video game industry, and to me their biggest feat goes way back to the creation of the [GoldSrc engine](https://en.wikipedia.org/wiki/GoldSrc) in 1998.
 Initially used for the development of Half-Life, GoldSrc is a modified version of the Quake engine that aimed to bring more advanced features to online first-person shooters.
@@ -35,14 +40,3 @@ Preventing paranoia from occurring in our minds under these circumstances is fut
 </video>
 
 ### PS: I recorded that video unfortunately (yes it was a like a jumpscare for me).
-
-<style>
-.stack {
-    width: 40%;
-    float: middle;
-    display: block;
-    margin: 0 2%;
-    display: inline-block;
-}
-</style>
-

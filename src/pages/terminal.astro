@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .map(article => ({ name: article.data.title, url: `/writing/${article.id}/` }));
+---
+<Layout active="terminal" title="Terminal — Yacine EL MAHDI">
+  <h1>TERMINAL</h1>
+  <section class="site-terminal" aria-label="Interactive portfolio terminal" data-articles={JSON.stringify(articles)}>
+    <header class="shell-header"><span>loksy@portfolio <span class="shell-path">~</span></span><span class="shell-mode">interactive / local</span></header>
+    <div class="shell-screen">
+      <p class="shell-welcome">Welcome in. Type <strong>help</strong> to get started, or try a command below.</p>
+      <div class="shell-shortcuts" aria-label="Suggested commands">
+        {['help', 'ls', 'articles', 'links'].map(command => <button type="button" data-command={command}>{command}</button>)}
+      </div>
+      <div class="shell-output" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form class="shell-form" autocomplete="off">
+        <label for="shell-input">loksy@portfolio:~$</label>
+        <input id="shell-input" name="command" aria-label="Terminal command" spellcheck="false" autocapitalize="off" maxlength="200" />
+        <button type="submit" aria-label="Run command">↵</button>
+      </form>
+    </div>
+    <footer class="shell-footer"><span>↑ ↓ history · Esc clear input</span><button type="button" data-command="clear">Clear screen</button></footer>
+  </section>
+  <noscript><p>Enable JavaScript to use the terminal. All pages are also available through the navigation menu.</p></noscript>
+  <script src="../scripts/terminal.ts"></script>
+</Layout>
+
+<style>
+  .terminal-intro { color: var(--muted); margin: -10px 0 28px; }
+  .site-terminal { border: 1px solid var(--border); border-radius: 6px; font: 14px/1.85 var(--mono); overflow: hidden; transition: border-color 160ms ease; }
+  .site-terminal:focus-within { border-color: #4b3a60; }
+  .shell-header, .shell-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 22px; background: #100d14b3; }
+  .shell-header { border-bottom: 1px solid var(--border); color: var(--accent); }
+  .shell-path { margin-left: 12px; }
+  .shell-mode, .shell-footer { color: var(--muted); font-size: 11px; }
+  .shell-screen { padding: 24px; min-height: 340px; max-height: 65svh; overflow-y: auto; scrollbar-color: var(--border) transparent; }
+  .shell-welcome { margin: 0 0 16px; color: var(--muted); }
+  .shell-welcome strong { color: var(--accent); font-weight: 500; }
+  .shell-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  button { font: inherit; color: var(--accent); background: transparent; cursor: pointer; border: 1px solid var(--border); border-radius: 3px; padding: 4px 12px; }
+  button:hover { background: var(--surface); border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .shell-form { display: flex; align-items: baseline; gap: 12px; }
+  .shell-form label { color: var(--accent); white-space: nowrap; }
+  .shell-form input { min-width: 0; flex: 1; width: 100%; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--text); caret-color: var(--accent); font: inherit; }
+  .shell-form button { flex-shrink: 0; }
+  .shell-output :global(p) { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .shell-output :global(.command-echo) { color: var(--accent); margin-top: 20px; }
+  .shell-output :global(ul) { padding-left: 20px; margin: 0 0 20px; }
+  .shell-footer { border-top: 1px solid var(--border); align-items: center; }
+  @media (max-width: 600px) {
+    .site-terminal { font-size: 12px; }
+    .shell-header, .shell-footer, .shell-screen { padding: 14px; }
+    .shell-form { flex-wrap: wrap; gap: 6px; }
+    .shell-form label { width: 100%; }
+  }
+</style>

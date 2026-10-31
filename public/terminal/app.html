@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Terminal — Yacine EL MAHDI</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/app.css">
+  </head>
+
+  <body>
+    <pre id="title" class="caret-bar"><span id="typed-text"></span><span id="caret-blink" aria-hidden="true">_</span></pre>
+      <div class="terminal-content">
+        <form>
+          <p class="prompt"><label for="typing">loksy@server:~$</label> <input autocomplete="off" autocapitalize="off" spellcheck="false" size="15" maxlength="160" type="text" name="command" id="typing" aria-label="Terminal command"></p>
+          <button hidden="true">submit</button>
+        </form>
+        <p>Try typing "help" to see all available commands.</p>
+      </div>
+    <script src="scripts/app.js"></script>
+  </body>
+
+</html>

@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import links from '../data/links.json';
+---
+<Layout active="site" title="Links — Yacine EL MAHDI">
+  <h1>Web content / Interesting stuff</h1>
+  <ul>{links.map(link => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a></li>)}</ul>
+</Layout>

@@ -1,0 +1,10 @@
+:root {
+    color-scheme: dark;
+    --background: #070609;
+    --surface: #100d14;
+    --text: #d1ccd8;
+    --muted: #a39aac;
+    --accent: #ac94c7;
+    --border: #26202f;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

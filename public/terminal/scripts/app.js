@@ -9,7 +9,11 @@ const type = () => {
         setTimeout(type, 50);
     }
 };
-type();
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.getElementById('typed-text').textContent = text;
+} else {
+    type();
+}
 
 function displayHelp() {
     const cmds = [
@@ -32,7 +36,7 @@ function displayHelp() {
         terminalContent.appendChild(p);
     });
 
-    setTimeout(inputFocus(), 100);
+    inputFocus();
 }
 
 
@@ -68,12 +72,12 @@ function displayLS() {
         if (lastWord.endsWith('.txt')) {
             terminalContent.appendChild(p);
         } else {
-            p.innerHTML = p.innerHTML.replace(lastWord, `<span style="color: rgb(0, 255, 0)">${lastWord}</span>`);
+            p.innerHTML = p.innerHTML.replace(lastWord, `<span style="color: var(--accent)">${lastWord}</span>`);
             terminalContent.appendChild(p);
         }
     }
 
-    setTimeout(inputFocus(), 100);
+    inputFocus();
 }
 
 
@@ -100,7 +104,7 @@ function displayCAT(file) {
 function displayCD(dir) {
     const directory = {
         projects: "https://github.com/Loksyy?tab=repositories",
-        blog: "../index.html",
+        blog: "/blog/",
         cv: "../media/CV/cv.pdf",
         linkedin: "https://www.linkedin.com/"
     };
@@ -110,7 +114,7 @@ function displayCD(dir) {
         return;
     }
 
-    window.open(directory[dir]);
+    window.open(directory[dir], '_blank', 'noopener,noreferrer');
 }
 
 function displayError(error) {
@@ -124,7 +128,7 @@ function displayError(error) {
 function displayResult(message) {
     message.split("\n").forEach(text => {
         const p = document.createElement("p");
-        p.innerHTML = text;
+        p.textContent = text;
         terminalContent.appendChild(p);
     });
 }
@@ -135,10 +139,8 @@ function inputFocus() {
 }
 
 const inputField = document.getElementById("typing");
-inputField.focus();
-
-document.addEventListener("click", function () {
-    inputField.focus();
+terminalContent.addEventListener("click", function (event) {
+    if (!window.getSelection()?.toString() && !event.target.closest('a, button, input')) inputField.focus();
 });
 
 function clearTerminal() {
@@ -158,11 +160,26 @@ document.addEventListener("keydown", function (event) {
 })
 
 const typing = document.getElementById("typing");
+const history = [];
+let historyIndex = 0;
+let pendingCommand = '';
 typing.addEventListener("keydown", function (event) {
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (historyIndex === history.length) pendingCommand = typing.value;
+        historyIndex = Math.max(0, Math.min(history.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
+        typing.value = history[historyIndex] ?? pendingCommand;
+        typing.setSelectionRange(typing.value.length, typing.value.length);
+        return;
+    }
     if (event.key === "Enter") {
         event.preventDefault();
-        const command = typing.value.toLowerCase();
+        const command = typing.value.trim().toLowerCase().replace(/\s+/g, ' ');
         typing.value = "";
+        if (!command) return;
+        history.push(command);
+        historyIndex = history.length;
+        pendingCommand = '';
         const parts = command.split(" ");
         switch (command.split(" ")[0]) {
             case "help":
@@ -192,7 +209,7 @@ typing.addEventListener("keydown", function (event) {
                     if (parts.length === 1) {
                         window.location.reload();
                     } else {
-                        displayError();
+                        displayError('Usage: cd [directory]');
                     }
                     break;
                 }

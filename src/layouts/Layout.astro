@@ -1,0 +1,76 @@
+---
+import Icon from '../components/Icon.astro';
+import '../../public/styles/app.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/ibm-plex-sans/latin-400-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+const { active = 'home', title = 'Yacine EL MAHDI', description = 'Personal portfolio and Hollow Thoughts — writing by Yacine EL MAHDI.' } = Astro.props;
+const navigation = [
+  ['home', '/', 'HOME'], ['about', '/about/', 'ABOUT'],
+  ['blog', '/blog/', 'BLOG'], ['terminal', '/terminal/', 'Terminal'],
+  ['site', '/links/', 'LINKS'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={Astro.props.article ? 'article' : 'website'} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('sidebar-hidden') === 'true') document.documentElement.dataset.sidebarHidden = 'true';
+      } catch {}
+      // Preserve bookmarks to the original single-page sections.
+      if (location.pathname === '/' || location.pathname === '/index.html') {
+        const routes = { '#about': '/about/', '#blog': '/blog/', '#terminal': '/terminal/', '#site': '/links/' };
+        if (routes[location.hash]) location.replace(routes[location.hash]);
+      }
+    </script>
+  </head>
+  <body>
+    <div class="circuit-background" aria-hidden="true"></div>
+    <button class="sidebar-toggle" type="button" aria-controls="main-navigation" aria-expanded="true" hidden>
+      <span aria-hidden="true">[ &lt; ]</span><span class="toggle-label">Collapse menu</span>
+    </button>
+    <div class="container">
+      <nav id="main-navigation" aria-label="Main navigation">
+        <div class="nav-signature" aria-hidden="true"><span>loksy@portfolio</span><small>~/navigation <span class="nav-cursor">_</span></small></div>
+        <ul>
+          {navigation.map(([id, href, label]) => <li><a href={href} title={label} class:list={{ active: id === active }} aria-current={id === active ? 'page' : undefined} aria-label={label}>
+            <Icon name={id} />{id !== 'terminal' && <span>{label}</span>}
+          </a></li>)}
+        </ul>
+      </nav>
+      <main class="content" id={active}><slot /></main>
+    </div>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.sidebar-toggle');
+      const navigation = document.getElementById('main-navigation');
+      if (toggle && navigation) {
+        const update = (hidden: boolean) => {
+          document.documentElement.dataset.sidebarHidden = String(hidden);
+          toggle.setAttribute('aria-expanded', String(!hidden));
+          toggle.setAttribute('aria-label', hidden ? 'Expand menu' : 'Collapse menu');
+          toggle.title = hidden ? 'Expand menu' : 'Collapse menu';
+          toggle.querySelector('.toggle-label')!.textContent = hidden ? 'Expand menu' : 'Collapse menu';
+          toggle.firstElementChild!.textContent = hidden ? '[ > ]' : '[ < ]';
+        };
+        update(document.documentElement.dataset.sidebarHidden === 'true');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const hidden = document.documentElement.dataset.sidebarHidden !== 'true';
+          update(hidden);
+          try { localStorage.setItem('sidebar-hidden', String(hidden)); } catch {}
+        });
+      }
+    </script>
+  </body>
+</html>

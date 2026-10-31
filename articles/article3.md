@@ -1,6 +1,11 @@
-#  In all arts and sciences, rhythm is not to be ignored
-
-## Published: 2024-02-29 
+---
+title: "In all arts and sciences, rhythm is not to be ignored"
+date: 2024-02-29
+slug: in-all-arts-and-sciences
+description: ""
+tags: []
+draft: false
+---
 
 Music is expressive, my idea of it is that it represents vibrations that emits energy that transcends our general understanding of the world.. take this with a grain of salt. 
 
@@ -47,32 +52,3 @@ As for closing words, I first hesitated in adding more thoughts regarding the al
 
 
 <iframe class="spotify" style="border-radius:12px" src="https://open.spotify.com/embed/track/2eej8hyValZva7TdN39zeD?utm_source=generator" width="100%" height="150" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-
-<style>
-.container {
-    display: flex;
-    align-items: center; 
-}
-iframe {
-    width:300px;
-    display: block;
-    margin: 5px auto;
-    margin-right : 10px;
-}
-.spotify {
-    width: 300px;
-    display: block;
-    margin: 0 auto;
-    margin-bottom: 10px;
-}
-
-@media only screen and (max-width: 600px) {
-    .container {
-        flex-direction: column; 
-    }
-
-    .iframe {
-        width: 50%;
-    }
-}
-</style>

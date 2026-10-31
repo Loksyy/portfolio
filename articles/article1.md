@@ -2,7 +2,8 @@
 title: "Digital solitude"
 date: 2024-02-29
 slug: digital-solitude
-description: ""
+description: "The strange loneliness of life online."
+cover: /media/pulse-kairo.jpg
 tags: []
 draft: false
 ---

@@ -30,6 +30,9 @@ a { color: var(--accent); text-underline-offset: 5px; text-decoration-thickness:
 a:hover { color: #c5b3dc; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 2px; }
 body > .container { display: flex; min-height: 100vh; }
+body.has-news-ticker { padding-top: 42px; }
+body.has-news-ticker > .container { min-height: calc(100vh - 42px); }
+body.has-news-ticker .sidebar-toggle { top: 62px; }
 nav {
     min-width: 0;
     overflow: hidden;

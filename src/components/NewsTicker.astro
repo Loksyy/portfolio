@@ -1,0 +1,66 @@
+<aside class="news-ticker" aria-label="Technology headlines from Hacker News" transition:persist="news-ticker">
+  <a class="news-source" href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer"><span class="news-label">Hacker News</span></a>
+  <div class="news-window"><div class="news-track"><span class="news-message">Loading headlines…</span></div></div>
+  <button type="button" class="news-pause" aria-label="Pause headlines" aria-pressed="false" hidden>Ⅱ</button>
+  <noscript><a href="https://news.ycombinator.com/">Read headlines ↗</a></noscript>
+</aside>
+<script src="../scripts/news-ticker.ts"></script>
+<style>
+  :global(body:not(.has-news-ticker)) .news-ticker { visibility: hidden; pointer-events: none; }
+  :global(body:not(.has-news-ticker)) .news-track,
+  :global(body:not(.has-news-ticker)) .news-label { animation-play-state: paused; }
+  .news-ticker {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    display: flex; align-items: center; gap: 18px; height: 42px;
+    border-top: 2px solid #67616e; border-bottom: 1px solid #353139;
+    background: repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 4px), linear-gradient(90deg, #19181d, #0c0c0f 55%, #151418);
+    box-shadow: 0 2px 12px #0006;
+    font: 11px/1.5 var(--mono);
+  }
+  .news-source {
+    display: flex; align-items: center; gap: 9px; align-self: stretch;
+    padding: 0 26px 0 18px; flex-shrink: 0;
+    color: #e4e1e8; background: #2d2a32;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    text-decoration: none; letter-spacing: .1em; font-weight: 500;
+  }
+  .news-source:hover { color: #fff; background: #38343f; }
+  .news-label { position: relative; animation: signal-glitch 9s steps(1, end) infinite; }
+  .news-label::after {
+    content: ''; position: absolute; left: -3px; right: -3px; top: 45%; height: 1px;
+    background: #c8becf; opacity: .22;
+  }
+  @keyframes signal-glitch {
+    0%, 94%, 97%, 100% { transform: none; text-shadow: none; }
+    95% { transform: translateX(-1px); text-shadow: 2px 0 #9f879f, -2px 0 #8894aa; }
+    96% { transform: translateX(1px); text-shadow: -1px 0 #9f879f, 1px 0 #8894aa; }
+  }
+  .news-ticker[data-paused='true'] .news-label,
+  .news-ticker[data-hidden='true'] .news-label { animation-play-state: paused; }
+  .news-source:focus-visible { outline-offset: -4px; }
+  .news-window { flex: 1; min-width: 0; overflow: hidden; }
+  .news-track { display: flex; width: max-content; }
+  .news-track[data-ready] { animation: headlines var(--ticker-duration, 140s) linear infinite; }
+  .news-track :global(.news-group) { display: flex; align-items: center; gap: 36px; padding-right: 36px; flex-shrink: 0; }
+  .news-track :global(a) { white-space: nowrap; color: #c8c5cd; text-decoration: none; }
+  .news-track :global(a:hover), .news-track :global(a:focus-visible) { color: var(--accent); text-decoration: underline; }
+  .news-track :global(a::before) { content: '◆'; margin-right: 12px; color: var(--accent); font-size: 7px; }
+  .news-message { color: var(--muted); }
+  .news-pause { border: 0; border-left: 1px solid #353139; background: #211f25; color: #d4cddc; cursor: pointer; min-width: 42px; min-height: 38px; font: inherit; }
+  .news-pause:hover { background: #302c36; }
+  @media (max-width: 480px) {
+    .news-ticker { gap: 8px; font-size: 10px; }
+    .news-source { padding-inline: 10px 20px; gap: 5px; letter-spacing: .03em; }
+  }
+  .news-pause:focus-visible { outline: 1px solid var(--accent); }
+  .news-ticker:hover .news-track, .news-ticker:focus-within .news-track,
+  .news-ticker[data-paused='true'] .news-track, .news-ticker[data-hidden='true'] .news-track { animation-play-state: paused; }
+  @keyframes headlines { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .news-label { animation: none; }
+    .news-track[data-ready] { animation: none; }
+    .news-window { overflow-x: auto; }
+    .news-track :global(.news-copy) { display: none; }
+    .news-pause { display: none; }
+  }
+</style>

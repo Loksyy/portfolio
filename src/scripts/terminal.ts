@@ -1,8 +1,13 @@
 import links from '../data/links.json';
+import { navigate } from 'astro:transitions/client';
 
-const shell = document.querySelector<HTMLElement>('.site-terminal')!;
+document.addEventListener('astro:page-load', () => {
+const shell = document.querySelector<HTMLElement>('.site-terminal');
+if (!shell || shell.dataset.initialized) return;
+shell.dataset.initialized = 'true';
 const output = shell.querySelector<HTMLElement>('.shell-output')!;
 const input = shell.querySelector<HTMLInputElement>('input')!;
+input.focus({ preventScroll: true });
 const screen = shell.querySelector<HTMLElement>('.shell-screen')!;
 const articles: { name: string; url: string }[] = JSON.parse(shell.dataset.articles || '[]');
 const routes: Record<string, string> = {
@@ -59,7 +64,8 @@ function run(raw: string) {
     const target = name === '..' || name === '~' ? '/' : Object.hasOwn(routes, name) ? routes[name] : null;
     if (!target) print(`cd: ${name}: no such page. Type ls for destinations.`);
     else if (target.startsWith('http')) list([{ name: 'Open projects on GitHub', url: target }]);
-    else window.location.assign(target);
+    else if (target.endsWith('.pdf')) window.location.assign(target);
+    else void navigate(target);
   } else print(`Unknown command or arguments: ${command}\nType help for available commands.`);
   while (output.children.length > 150) output.firstElementChild?.remove();
   input.focus({ preventScroll: true });
@@ -75,4 +81,5 @@ input.addEventListener('keydown', event => {
   cursor = Math.max(0, Math.min(history.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
   input.value = history[cursor] ?? pending;
   input.setSelectionRange(input.value.length, input.value.length);
+});
 });

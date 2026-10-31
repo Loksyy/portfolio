@@ -1,8 +1,9 @@
 ---
-title: "📎"
+title: "Universal Paperclips"
 date: 2025-05-10
 slug: universal-paperclips
-description: ""
+cover: /media/universalpaperclipstitle.png
+description: "A simple idle game about producing paperclips and artificial intelligence."
 tags: []
 draft: false
 ---

@@ -1,5 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
+import NewsTicker from '../components/NewsTicker.astro';
+import { ClientRouter } from 'astro:transitions';
 import '../../public/styles/app.css';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
@@ -17,6 +19,7 @@ const navigation = [
 <!doctype html>
 <html lang="en">
   <head>
+    <ClientRouter />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
@@ -35,7 +38,8 @@ const navigation = [
       }
     </script>
   </head>
-  <body>
+  <body class:list={{ 'has-news-ticker': !Astro.props.article }}>
+    <NewsTicker />
     <div class="circuit-background" aria-hidden="true"></div>
     <button class="sidebar-toggle" type="button" aria-controls="main-navigation" aria-expanded="true" hidden>
       <span aria-hidden="true">[ &lt; ]</span><span class="toggle-label">Collapse menu</span>
@@ -52,6 +56,12 @@ const navigation = [
       <main class="content" id={active}><slot /></main>
     </div>
     <script>
+      import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+      document.addEventListener('astro:before-swap', (event) => {
+        const next = (event as TransitionBeforeSwapEvent).newDocument;
+        next.documentElement.dataset.sidebarHidden = document.documentElement.dataset.sidebarHidden || 'false';
+      });
+      document.addEventListener('astro:page-load', () => {
       const toggle = document.querySelector<HTMLButtonElement>('.sidebar-toggle');
       const navigation = document.getElementById('main-navigation');
       if (toggle && navigation) {
@@ -71,6 +81,7 @@ const navigation = [
           try { localStorage.setItem('sidebar-hidden', String(hidden)); } catch {}
         });
       }
+      });
     </script>
   </body>
 </html>

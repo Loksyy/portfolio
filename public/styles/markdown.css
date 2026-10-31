@@ -4,6 +4,20 @@
 .markdown > h2:first-of-type { color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0; margin-bottom: 36px; }
 .markdown p { margin: 0 0 24px; }
 .markdown img, .markdown .video { display: block; width: 80%; max-width: 100%; height: auto; margin: 28px auto; border-radius: 4px; }
+.markdown img {
+    /* Backdrop-style falloff: broad sides, a light top fade, and a deeper bottom fade. */
+    border-radius: 0;
+    --image-mask-sides: linear-gradient(to right,
+        transparent 0%, rgb(0 0 0 / .35) 4%, rgb(0 0 0 / .8) 10%,
+        #000 18%, #000 82%, rgb(0 0 0 / .8) 90%, rgb(0 0 0 / .35) 96%, transparent 100%);
+    --image-mask-vertical: linear-gradient(to bottom,
+        transparent 0%, rgb(0 0 0 / .65) 4%, #000 12%, #000 55%,
+        rgb(0 0 0 / .9) 65%, rgb(0 0 0 / .6) 77%, rgb(0 0 0 / .2) 90%, transparent 100%);
+    -webkit-mask-image: var(--image-mask-sides), var(--image-mask-vertical);
+    mask-image: var(--image-mask-sides), var(--image-mask-vertical);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
 .markdown em { color: #beb3cc; }
 .markdown p > img + em { display: block; text-align: center; font-size: 14px; }
 .markdown blockquote { margin: 24px 0; padding: 12px 24px; border-left: 2px solid var(--accent); background: var(--surface); }

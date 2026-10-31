@@ -2,7 +2,8 @@
 title: "Empty.bsp"
 date: 2024-03-20
 slug: empty-bsp
-description: ""
+description: "The atmosphere of empty maps and the lasting imprint of Half-Life."
+cover: /media/hl03.png
 tags: []
 draft: false
 ---
@@ -39,4 +40,3 @@ Preventing paranoia from occurring in our minds under these circumstances is fut
   <source src="/media/survivor.mp4" type="video/mp4">
 </video>
 
-### PS: I recorded that video unfortunately (yes it was a like a jumpscare for me).

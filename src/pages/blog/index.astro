@@ -6,7 +6,48 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
 ---
 <Layout active="blog" title="Hollow Thoughts — Yacine EL MAHDI">
   <h1>Hollow Thoughts</h1>
-  <ul>
-    {articles.map(article => <li><a href={`/writing/${article.id}/`}>{article.data.title}</a></li>)}
+  <ul class="article-grid">
+    {articles.map(article => {
+      const cover = article.data.cover || article.body?.match(/!\[[^\]]*\]\((\/[^\s)]+)\)/)?.[1];
+      return <li class="article-item"><a class="article-card" href={`/writing/${article.id}/`}>
+        <div class="card-image">
+          {cover ? <img class="card-cover" src={cover} alt="" loading="lazy" decoding="async" /> : <span class="cover-placeholder" aria-hidden="true">~/thoughts</span>}
+        </div>
+        <div class="card-body">
+          <time datetime={article.data.date.toISOString().slice(0, 10)}>
+            {article.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+          </time>
+          <h2>{article.data.title}</h2>
+          <p>{article.data.description || 'Notes and reflections from Hollow Thoughts.'}</p>
+          <span class="card-action">Read article <span aria-hidden="true">↗</span></span>
+        </div>
+      </a></li>;
+    })}
   </ul>
 </Layout>
+<style>
+  :global(#blog) .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 22px; margin: 0; }
+  :global(#blog) .article-item { border: 0; min-width: 0; }
+  :global(#blog) .article-card {
+    display: flex; flex-direction: column; height: 100%; padding: 0; overflow: hidden;
+    border: 1px solid var(--border); border-radius: 10px; background: #100d14e8;
+    color: var(--text); text-decoration: none; font-size: 16px;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+  :global(#blog) .article-card:hover, :global(#blog) .article-card:focus-visible {
+    transform: translateY(-4px); border-color: #6c527f; box-shadow: 0 12px 30px #0005;
+  }
+  .card-image { aspect-ratio: 16 / 9; overflow: hidden; position: relative; background: var(--surface); }
+  .card-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, #100d14); pointer-events: none; }
+  .card-cover { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
+  .article-card:hover .card-cover { transform: scale(1.035); }
+  .cover-placeholder { display: grid; place-items: center; height: 100%; color: var(--accent); font-family: var(--mono); }
+  .card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+  h2 { margin: 10px 0; font-size: 21px; line-height: 1.35; letter-spacing: -.02em; color: var(--text); }
+  p { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .card-action { margin-top: auto; display: flex; justify-content: space-between; color: var(--accent); font: 12px/1.5 var(--mono); }
+  time { color: var(--accent); font: 12px/1.5 var(--mono); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(#blog) .article-card, .card-cover { transition: none; transform: none !important; }
+  }
+</style>

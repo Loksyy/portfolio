@@ -79,7 +79,7 @@ export default function optimizeSite() {
                   set('src', image.variants.at(-1).src);
                   set('srcset', image.variants.map(item => `${item.src} ${item.width}w`).join(', '));
                   const small = /image-left|image-small|stack/.test(get('class') || '');
-                  set('sizes', small ? '(max-width: 768px) 45vw, 40vw' : '(max-width: 768px) 90vw, 80vw');
+                  set('sizes', /card-cover/.test(get('class') || '') ? '(max-width: 600px) 90vw, (max-width: 1000px) 50vw, 33vw' : small ? '(max-width: 768px) 45vw, 40vw' : '(max-width: 768px) 90vw, 80vw');
                 }
               }
             }

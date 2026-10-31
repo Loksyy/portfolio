@@ -1,22 +1,42 @@
 [
   {
     "name": "A Message to the Future",
-    "url": "https://worksthatwork.com/3/message-to-the-future/share/e8758f8c69f28bb2a0a1ff8d8a91196e"
+    "url": "https://worksthatwork.com/3/message-to-the-future/share/e8758f8c69f28bb2a0a1ff8d8a91196e",
+    "description": ""  
   },
   {
     "name": "The Last Question by Isaac Asimov",
-    "url": "https://xpressenglish.com/our-stories/the-last-question/"
+    "url": "https://xpressenglish.com/our-stories/the-last-question/",
+    "description": ""
   },
   {
     "name": "A digital museum of video game levels",
-    "url": "https://noclip.website/"
+    "url": "https://noclip.website/",
+    "description": ""
   },
   {
     "name": "All Tomorrows",
-    "url": "http://marsh.speedrunwiki.com/Text/alltomorrows.pdf"
-  },
+    "url": "http://marsh.speedrunwiki.com/Text/alltomorrows.pdf",
+    "description": ""
+    },
   {
     "name": "ALT236",
-    "url": "https://www.youtube.com/@ALT236"
+    "url": "https://www.youtube.com/@ALT236",
+    "description": ""
+  },
+  {
+    "name": "'Notable People'",
+    "url": "https://tjukanovt.github.io/notable-people",
+    "description": ""
+  },
+  {
+    "name": "Kardashev scale",
+    "url": "https://en.wikipedia.org/wiki/Kardashev_scale",
+    "description": ""
+  },
+  {
+    "name": "Radio Garden",
+    "url": "https://radio.garden/",
+    "description": ""
   }
 ]

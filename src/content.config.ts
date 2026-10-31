@@ -9,6 +9,7 @@ export const collections = {
       date: z.coerce.date(),
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       description: z.string().default(''),
+      cover: z.string().optional(),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(true),
     }),

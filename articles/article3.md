@@ -2,7 +2,8 @@
 title: "In all arts and sciences, rhythm is not to be ignored"
 date: 2024-02-29
 slug: in-all-arts-and-sciences
-description: ""
+description: "Exploring how music captures emotions."
+cover: /media/nujabes2.jpg
 tags: []
 draft: false
 ---

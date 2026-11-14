@@ -10,10 +10,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
   <section class="site-terminal" aria-label="Interactive portfolio terminal" data-articles={JSON.stringify(articles)}>
     <header class="shell-header"><span>loksy@portfolio <span class="shell-path">~</span></span><span class="shell-mode">interactive / local</span></header>
     <div class="shell-screen">
-      <p class="shell-welcome">Welcome in. Type <strong>help</strong> to get started, or try a command below.</p>
-      <div class="shell-shortcuts" aria-label="Suggested commands">
-        {['help', 'ls', 'articles', 'links'].map(command => <button type="button" data-command={command}>{command}</button>)}
-      </div>
+      <p class="shell-hint">Try command: <strong>help</strong></p>
       <div class="shell-output" role="log" aria-live="polite" aria-relevant="additions"></div>
       <form class="shell-form" autocomplete="off">
         <label for="shell-input">loksy@portfolio:~$</label>
@@ -21,35 +18,35 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
         <button type="submit" aria-label="Run command">↵</button>
       </form>
     </div>
-    <footer class="shell-footer"><span>↑ ↓ history · Esc clear input</span><button type="button" data-command="clear">Clear screen</button></footer>
+    <footer class="shell-footer"><span class="keyboard-hints"><span><kbd>Tab</kbd> autocomplete</span><span><kbd>↑</kbd> <kbd>↓</kbd> history</span><span><kbd>Esc</kbd> clear input</span></span><button type="button" data-command="clear">Clear screen</button></footer>
   </section>
   <noscript><p>Enable JavaScript to use the terminal. All pages are also available through the navigation menu.</p></noscript>
   <script src="../scripts/terminal.ts"></script>
 </Layout>
 
 <style>
-  .terminal-intro { color: var(--muted); margin: -10px 0 28px; }
-  .site-terminal { border: 1px solid var(--border); border-radius: 6px; font: 14px/1.85 var(--mono); overflow: hidden; transition: border-color 160ms ease; }
-  .site-terminal:focus-within { border-color: #4b3a60; }
-  .shell-header, .shell-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 22px; background: #100d14b3; }
+  .site-terminal { --accent: #a080bd; --text: #b9b1c2; --muted: #93869f; --border: #302638; --surface: #1b1422; background: #0b080f; color: var(--text); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 16px 48px #0006; font: 14px/1.7 var(--mono); overflow: hidden; transition: border-color 160ms ease; }
+  .site-terminal:focus-within { border-color: #574365; }
+  .shell-header, .shell-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 20px; background: #17101e; }
   .shell-header { border-bottom: 1px solid var(--border); color: var(--accent); }
   .shell-path { margin-left: 12px; }
   .shell-mode, .shell-footer { color: var(--muted); font-size: 11px; }
-  .shell-screen { padding: 24px; min-height: 340px; max-height: 65svh; overflow-y: auto; scrollbar-color: var(--border) transparent; }
-  .shell-welcome { margin: 0 0 16px; color: var(--muted); }
-  .shell-welcome strong { color: var(--accent); font-weight: 500; }
-  .shell-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .shell-screen { padding: 22px; min-height: min(480px, 60svh); max-height: 65svh; overflow-y: auto; background: #0b080f; scrollbar-color: #463451 #0b080f; }
+  .shell-hint { margin: 0 0 24px; color: var(--muted); }
+  .shell-hint strong { color: var(--text); font-weight: 400; }
   button { font: inherit; color: var(--accent); background: transparent; cursor: pointer; border: 1px solid var(--border); border-radius: 3px; padding: 4px 12px; }
   button:hover { background: var(--surface); border-color: var(--accent); }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .shell-form { display: flex; align-items: baseline; gap: 12px; }
-  .shell-form label { color: var(--accent); white-space: nowrap; }
+  .shell-form label { color: var(--accent); overflow-wrap: anywhere; }
   .shell-form input { min-width: 0; flex: 1; width: 100%; padding: 0; border: 0; outline: 0; box-shadow: none; background: transparent; color: var(--text); caret-color: var(--accent); font: inherit; }
   .shell-form button { flex-shrink: 0; }
   .shell-output :global(p) { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .shell-output :global(.command-echo) { color: var(--accent); margin-top: 20px; }
-  .shell-output :global(ul) { padding-left: 20px; margin: 0 0 20px; }
   .shell-footer { border-top: 1px solid var(--border); align-items: center; }
+  .keyboard-hints { display: flex; flex-wrap: wrap; gap: 12px 18px; color: #b09ac5; text-shadow: 0 0 10px #a080bd55; }
+  .keyboard-hints > span { display: inline-flex; align-items: center; gap: 6px; }
+  .keyboard-hints kbd { padding: 2px 6px; border: 1px solid #a080bd66; border-radius: 3px; background: #251a30; color: #c6addd; font: inherit; box-shadow: 0 0 9px #a080bd26, inset 0 0 6px #a080bd0d; text-shadow: 0 0 7px #b48bd577; }
   @media (max-width: 600px) {
     .site-terminal { font-size: 12px; }
     .shell-header, .shell-footer, .shell-screen { padding: 14px; }

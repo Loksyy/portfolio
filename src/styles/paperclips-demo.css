@@ -1,0 +1,21 @@
+body { margin: 12px; background: white; color: black; }
+.demo-controls {
+  position: sticky; top: 0; z-index: 100; background: #fff;
+  border-bottom: 1px solid #aaa; padding: 12px 0; font: 14px system-ui;
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.demo-controls button { min-height: 36px; cursor: pointer; }
+.demo-controls button:focus-visible { outline: 2px solid #563e89; outline-offset: 2px; }
+#demo-status { flex-basis: 100%; color: #444; }
+#page { display: flow-root; }
+#topDiv { clear: both; }
+@media (max-width: 620px) {
+  #leftColumn, #middleColumn, #rightColumn {
+    float: none; width: 100%; max-width: 100%; margin: 0 0 24px;
+  }
+  canvas { max-width: 100%; }
+  .projectButton { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

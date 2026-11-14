@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import '../../../public/styles/markdown.css';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
-  return (await getCollection('articles', ({ data }) => !data.draft)).map(article => ({
+  return (await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft)).map(article => ({
     params: { slug: article.id }, props: { article },
   }));
 }
@@ -15,6 +15,7 @@ const { Content } = await render(article);
   <a class="go-back-link" href="/blog/">Go back to article list</a>
   <article class="markdown">
     <h1>{article.data.title}</h1>
+    {article.data.draft && <p>Draft — local preview</p>}
     <h2>Published: <time datetime={article.data.date.toISOString()}>{article.data.date.toISOString().slice(0, 10)}</time></h2>
     <Content />
   </article>

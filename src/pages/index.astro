@@ -1,12 +1,79 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
 ---
 <Layout active="home">
-
-            <h1>WELCOME</h1>
+        <div class="cyber-grid" aria-hidden="true"></div>
+        <div class="hud" aria-hidden="true"><span><i></i> LOKSY / PERSONAL NETWORK</span></div>
+        <div class="home-copy">
+            <div class="signal" aria-hidden="true"><span></span> CONNECTION ESTABLISHED <span></span></div>
+            <h1><span class="glitch" data-text="WELCOME">WELCOME</span></h1>
             <h2>This website serves as both my portfolio and blog, providing a platform for expressing certain of my
                 ideas. It's also a sandbox for experimenting with new concepts out of curiosity or for learning
                 purposes.</h2>
-            <h2> I believe to be a proponent of simplicity thus the minimalist front-end design.</h2>
-            <h2>Feel free to reach out :)</h2>
+            <h2><a href="mailto:yacine.elmahdi@outlook.com" title="Email yacine.elmahdi@outlook.com" aria-label="Feel free to reach out :) — Email Yacine"><Icon name="mail" /><span>Feel free to reach out :)</span></a></h2>
+        </div>
 </Layout>
+
+<style>
+    :global(body:has(#home) > .circuit-background) { display: none; }
+    :global(#home) {
+        position: relative; isolation: isolate; overflow: hidden;
+        display: grid; place-items: center; place-content: center;
+        min-height: calc(100svh - 42px); padding: 130px clamp(24px, 5vw, 80px);
+        background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 45%), #59308018, transparent 55%), #0d0813;
+        --cyber: #a080bd; --status-green: #70a77e;
+    }
+    .home-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; margin: auto; max-width: 880px; }
+    .home-copy > h1 { font-size: clamp(44px, 7.8vw, 120px); font-weight: 700; letter-spacing: -.06em; margin-bottom: 34px; }
+    .home-copy > h1::after { margin-inline: auto; width: 150px; background: linear-gradient(90deg, transparent, var(--cyber), var(--accent), transparent); box-shadow: 0 5px 24px #a080bd12; }
+    :global(#home) .home-copy > h2 { margin: 0 auto; }
+    .home-copy > h2:first-of-type { max-width: 51ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.9; color: #aaa3b5; }
+    :global(#home) .home-copy > h2:last-of-type { margin: 38px auto 0; border: 0; padding: 0; }
+    .home-copy > h2:last-of-type a {
+        display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 25px;
+        border: 1px solid #a080bd4a; background: linear-gradient(110deg, #a080bd0d, #ac94c70d);
+        color: var(--cyber); text-decoration: none; box-shadow: inset 0 0 22px #a080bd05;
+        transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .home-copy > h2:last-of-type a:hover { transform: translateY(-3px); border-color: var(--cyber); box-shadow: 0 0 30px #a080bd14; }
+    .signal { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px; font: 10px var(--mono); letter-spacing: .22em; color: var(--status-green); }
+    .signal span { width: 32px; height: 1px; background: linear-gradient(90deg, transparent, #70a77e80); }
+    .signal span:last-child { transform: rotate(180deg); }
+    .glitch { position: relative; display: inline-block; color: var(--cyber); text-shadow: 0 0 60px #a080bd18; }
+    .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: .35; }
+    .glitch::before { color: var(--cyber); clip-path: inset(30% 0 62%); animation: interference 9s infinite; }
+    .glitch::after { color: #ae91c6; clip-path: inset(65% 0 29%); animation: interference 9s infinite reverse; }
+    .hud { position: absolute; left: 32px; right: 32px; display: flex; justify-content: space-between; gap: 16px; align-items: center; font: 10px var(--mono); letter-spacing: .12em; color: #8e8499; z-index: 3; }
+    .hud { top: 32px; border-bottom: 1px solid #ac94c722; padding-bottom: 20px; }
+    .hud i { display: inline-block; width: 5px; height: 5px; background: var(--status-green); margin-right: 8px; box-shadow: 0 0 6px #70a77e50; }
+    .cyber-grid { position: absolute; pointer-events: none; z-index: -1; inset: 55% -50% -45%; background-image: linear-gradient(#8b6ba31c 1px, transparent 1px), linear-gradient(90deg, #8b6ba31c 1px, transparent 1px); background-size: 40px 40px; filter: drop-shadow(0 0 5px #9867b52a); transform: perspective(450px) rotateX(58deg); mask-image: linear-gradient(transparent, #000 50%, transparent); animation: grid-flow 5s linear infinite; }
+    @keyframes interference { 0%, 92%, 96%, 100% { transform: translateX(0); } 93%, 95% { transform: translateX(-3px); } 94% { transform: translateX(3px); } }
+    @keyframes grid-flow { to { background-position: 0 80px; } }
+    @media (max-width: 768px) {
+        :global(#home) { min-height: 620px; padding: 110px 24px; }
+        .hud { left: 20px; right: 20px; font-size: 9px; }
+        .signal { font-size: 8px; letter-spacing: .15em; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .glitch::before, .glitch::after, .cyber-grid { animation: none !important; }
+    }
+</style>
+
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const home = document.querySelector<HTMLElement>('#home');
+        if (!home) return;
+        if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+            home.addEventListener('pointermove', (event) => {
+                const rect = home.getBoundingClientRect();
+                home.style.setProperty('--pointer-x', `${(event.clientX - rect.left) / rect.width * 100}%`);
+                home.style.setProperty('--pointer-y', `${(event.clientY - rect.top) / rect.height * 100}%`);
+            });
+            home.addEventListener('pointerleave', () => {
+                home.style.removeProperty('--pointer-x');
+                home.style.removeProperty('--pointer-y');
+            });
+        }
+    });
+</script>

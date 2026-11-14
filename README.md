@@ -25,7 +25,9 @@ npm run dev
 npm run new-post -- "My article title"
 ```
 
-Edit the generated Markdown in [articles](./articles). Metadata controls the title, publication date, permanent URL (`slug`), description, tags, and draft status. Keep slugs unique and stable. Drafts are excluded from both the list and generated pages, including local preview; set `draft: false` to preview and publish. The list sorts newest first. Existing articles remain published, including the unfinished paperclips article.
+Edit the generated Markdown in [articles](./articles). Metadata controls the title, publication date, permanent URL (`slug`), description, tags, and draft status. Keep slugs unique and stable. Drafts are excluded from the blog list and production builds. During `npm run dev`, preview a draft directly at `/writing/<slug>/`; set `draft: false` to publish. The list sorts newest first. The unfinished Paperclips article remains a draft.
+
+The Paperclips draft at `/writing/universal-paperclips/` embeds an autoplay demo below its text. The [demo endpoint](./src/pages/demos/paperclips.html.ts) packages the existing game source into a standalone, sandboxed iframe with no persistent saves or analytics. The [automatic player](./src/scripts/paperclips-demo.js) produces 10,000 clips per second using demo-supplied wire during the human economy; manual controls remain available. Pause stops only autoplay, and Restart resets the demo. No automatic money or upgrade purchases are added. The demo endpoint itself is also available in production at `/demos/paperclips.html`.
 
 Put images in [public/media](./public/media), then reference them as `![Description](/media/example.jpg)`. Existing HTML and video embeds work in Markdown. Use `class="image-left"` or `class="image-small"` on an HTML image for the existing smaller layouts, instead of embedding CSS in articles.
 

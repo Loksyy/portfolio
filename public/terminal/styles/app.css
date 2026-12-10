@@ -1,13 +1,13 @@
 @import url('../../styles/theme.css');
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  src: url('../../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 * { box-sizing: border-box; }
-/* Let the parent page's circuit artwork continue beneath the terminal. */
+/* Keep the parent page's background visible beneath the terminal. */
 html, body { background: transparent; color-scheme: normal; }
 body {
   margin: 0;

@@ -7,6 +7,11 @@ import { parse } from 'parse5';
 const title = `Verification draft ${Date.now()}`;
 const slug = title.toLowerCase().replaceAll(' ', '-');
 const file = `articles/${slug}.md`;
+const base = (process.env.SITE_BASE || '/').replace(/\/?$/, '/');
+const localPath = url => {
+  assert.ok(url.startsWith(base), `URL outside deployment base ${base}: ${url}`);
+  return join('dist', decodeURIComponent(url.slice(base.length)));
+};
 try {
   execFileSync(process.execPath, ['scripts/new-post.mjs', title]);
   const original = readFileSync(file, 'utf8');
@@ -25,10 +30,10 @@ try {
     assert.ok(!/kit\.fontawesome\.com|fonts\.googleapis\.com/.test(html), `${page}: third-party rendering dependency`);
     const inspect = node => {
       const attr = name => node.attrs?.find(item => item.name === name)?.value;
-      if (node.tagName === 'img' && attr('src')?.startsWith('/media/optimized/')) {
+      if (node.tagName === 'img' && attr('src')?.startsWith(`${base}media/optimized/`)) {
         assert.ok(Number(attr('width')) > 0 && Number(attr('height')) > 0);
         for (const candidate of attr('srcset').split(',')) {
-          assert.ok(existsSync(join('dist', candidate.trim().split(' ')[0])), 'Missing responsive image');
+          assert.ok(existsSync(localPath(candidate.trim().split(' ')[0])), 'Missing responsive image');
         }
       }
       if (node.tagName === 'iframe' && /^https?:/.test(attr('src'))) assert.equal(attr('loading'), 'lazy');
@@ -37,7 +42,7 @@ try {
     };
     inspect(parse(html));
     for (const match of readFileSync(page, 'utf8').matchAll(/(?:src|href)="(\/[^"#?]*)/g)) {
-      assert.ok(existsSync(join('dist', match[1])), `${page}: missing ${match[1]}`);
+      assert.ok(existsSync(localPath(match[1])), `${page}: missing ${match[1]}`);
       count++;
     }
   }

@@ -16,38 +16,37 @@ import Icon from '../components/Icon.astro';
 </Layout>
 
 <style>
-    :global(body:has(#home) > .circuit-background) { display: none; }
     :global(#home) {
         position: relative; isolation: isolate; overflow: hidden;
         display: grid; place-items: center; place-content: center;
         min-height: calc(100svh - 42px); padding: 130px clamp(24px, 5vw, 80px);
-        background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 45%), #59308018, transparent 55%), #0d0813;
-        --cyber: #a080bd; --status-green: #70a77e;
+        background: radial-gradient(ellipse at var(--pointer-x, 50%) var(--pointer-y, 45%), #43246018, transparent 55%), #0d0813;
+        --cyber: #78608e; --status-green: #70a77e;
     }
     .home-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; margin: auto; max-width: 880px; }
     .home-copy > h1 { font-size: clamp(44px, 7.8vw, 120px); font-weight: 700; letter-spacing: -.06em; margin-bottom: 34px; }
-    .home-copy > h1::after { margin-inline: auto; width: 150px; background: linear-gradient(90deg, transparent, var(--cyber), var(--accent), transparent); box-shadow: 0 5px 24px #a080bd12; }
+    .home-copy > h1::after { margin-inline: auto; width: 150px; background: linear-gradient(90deg, transparent, var(--cyber), var(--accent), transparent); box-shadow: 0 5px 24px #78608e12; }
     :global(#home) .home-copy > h2 { margin: 0 auto; }
     .home-copy > h2:first-of-type { max-width: 51ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.9; color: #aaa3b5; }
     :global(#home) .home-copy > h2:last-of-type { margin: 38px auto 0; border: 0; padding: 0; }
     .home-copy > h2:last-of-type a {
         display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 25px;
-        border: 1px solid #a080bd4a; background: linear-gradient(110deg, #a080bd0d, #ac94c70d);
-        color: var(--cyber); text-decoration: none; box-shadow: inset 0 0 22px #a080bd05;
+        border: 1px solid #78608e4a; background: linear-gradient(110deg, #78608e0d, #816f950d);
+        color: var(--cyber); text-decoration: none; box-shadow: inset 0 0 22px #78608e05;
         transition: border-color .2s, box-shadow .2s, transform .2s;
     }
-    .home-copy > h2:last-of-type a:hover { transform: translateY(-3px); border-color: var(--cyber); box-shadow: 0 0 30px #a080bd14; }
+    .home-copy > h2:last-of-type a:hover { transform: translateY(-3px); border-color: var(--cyber); box-shadow: 0 0 30px #78608e14; }
     .signal { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px; font: 10px var(--mono); letter-spacing: .22em; color: var(--status-green); }
     .signal span { width: 32px; height: 1px; background: linear-gradient(90deg, transparent, #70a77e80); }
     .signal span:last-child { transform: rotate(180deg); }
-    .glitch { position: relative; display: inline-block; color: var(--cyber); text-shadow: 0 0 60px #a080bd18; }
+    .glitch { position: relative; display: inline-block; color: var(--cyber); text-shadow: 0 0 60px #78608e18; }
     .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; opacity: .35; }
     .glitch::before { color: var(--cyber); clip-path: inset(30% 0 62%); animation: interference 9s infinite; }
-    .glitch::after { color: #ae91c6; clip-path: inset(65% 0 29%); animation: interference 9s infinite reverse; }
+    .glitch::after { color: #836d95; clip-path: inset(65% 0 29%); animation: interference 9s infinite reverse; }
     .hud { position: absolute; left: 32px; right: 32px; display: flex; justify-content: space-between; gap: 16px; align-items: center; font: 10px var(--mono); letter-spacing: .12em; color: #8e8499; z-index: 3; }
-    .hud { top: 32px; border-bottom: 1px solid #ac94c722; padding-bottom: 20px; }
+    .hud { top: 32px; border-bottom: 1px solid #816f9522; padding-bottom: 20px; }
     .hud i { display: inline-block; width: 5px; height: 5px; background: var(--status-green); margin-right: 8px; box-shadow: 0 0 6px #70a77e50; }
-    .cyber-grid { position: absolute; pointer-events: none; z-index: -1; inset: 55% -50% -45%; background-image: linear-gradient(#8b6ba31c 1px, transparent 1px), linear-gradient(90deg, #8b6ba31c 1px, transparent 1px); background-size: 40px 40px; filter: drop-shadow(0 0 5px #9867b52a); transform: perspective(450px) rotateX(58deg); mask-image: linear-gradient(transparent, #000 50%, transparent); animation: grid-flow 5s linear infinite; }
+    .cyber-grid { position: absolute; pointer-events: none; z-index: -1; inset: 55% -50% -45%; background-image: linear-gradient(#68507a1c 1px, transparent 1px), linear-gradient(90deg, #68507a1c 1px, transparent 1px); background-size: 40px 40px; filter: drop-shadow(0 0 5px #724d882a); transform: perspective(450px) rotateX(58deg); mask-image: linear-gradient(transparent, #000 50%, transparent); animation: grid-flow 5s linear infinite; }
     @keyframes interference { 0%, 92%, 96%, 100% { transform: translateX(0); } 93%, 95% { transform: translateX(-3px); } 94% { transform: translateX(3px); } }
     @keyframes grid-flow { to { background-position: 0 80px; } }
     @media (max-width: 768px) {
@@ -65,15 +64,26 @@ import Icon from '../components/Icon.astro';
         const home = document.querySelector<HTMLElement>('#home');
         if (!home) return;
         if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+            let frame = 0;
+            let pointerX = 0, pointerY = 0;
             home.addEventListener('pointermove', (event) => {
-                const rect = home.getBoundingClientRect();
-                home.style.setProperty('--pointer-x', `${(event.clientX - rect.left) / rect.width * 100}%`);
-                home.style.setProperty('--pointer-y', `${(event.clientY - rect.top) / rect.height * 100}%`);
+                pointerX = event.clientX; pointerY = event.clientY;
+                if (frame) return;
+                frame = requestAnimationFrame(() => {
+                    frame = 0;
+                    const rect = home.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    home.style.setProperty('--pointer-x', `${(pointerX - rect.left) / rect.width * 100}%`);
+                    home.style.setProperty('--pointer-y', `${(pointerY - rect.top) / rect.height * 100}%`);
+                });
             });
-            home.addEventListener('pointerleave', () => {
+            const reset = () => {
+                cancelAnimationFrame(frame); frame = 0;
                 home.style.removeProperty('--pointer-x');
                 home.style.removeProperty('--pointer-y');
-            });
+            };
+            home.addEventListener('pointerleave', reset);
+            document.addEventListener('astro:before-swap', reset, { once: true });
         }
     });
 </script>

@@ -6,7 +6,6 @@ import { promisify } from 'node:util';
 import { gzip, brotliCompress } from 'node:zlib';
 import { parse, serialize } from 'parse5';
 import sharp from 'sharp';
-import { optimize } from 'svgo';
 
 const gzipAsync = promisify(gzip);
 const brotliAsync = promisify(brotliCompress);
@@ -16,9 +15,13 @@ async function files(directory) {
     ? files(join(directory, entry.name)) : join(directory, entry.name)))).flat();
 }
 export default function optimizeSite() {
+  let base = '/';
+  const withBase = value => value?.startsWith('/') && !value.startsWith('//') && !value.startsWith(base)
+    ? base.slice(0, -1) + value : value;
   return {
     name: 'portfolio-static-optimization',
     hooks: {
+      'astro:config:done': ({ config }) => { base = config.base.replace(/\/?$/, '/'); },
       'astro:build:done': async ({ dir, logger }) => {
         const output = fileURLToPath(dir);
         const cache = resolve('.astro/image-cache');
@@ -85,15 +88,19 @@ export default function optimizeSite() {
             }
             if (node.tagName === 'iframe' && /^https?:/.test(get('src') || '')) set('loading', 'lazy');
             if (node.tagName === 'video') set('preload', 'none');
+            // Prefix authored root-relative URLs, including raw HTML in Markdown.
+            for (const name of ['href', 'src', 'poster', 'action']) {
+              if (get(name)) set(name, withBase(get(name)));
+            }
+            if (get('srcset')) set('srcset', get('srcset').split(',').map(candidate => {
+              const [url, ...descriptor] = candidate.trim().split(/\s+/);
+              return [withBase(url), ...descriptor].join(' ');
+            }).join(', '));
             for (const child of node.childNodes || []) await visit(child);
           }
           await visit(document);
           await writeFile(file, serialize(document));
         }
-        const circuit = join(output, 'media/circuit-board.svg');
-        const original = await readFile(circuit, 'utf8');
-        const result = optimize(original, { multipass: true, plugins: [{ name: 'preset-default', params: { overrides: { cleanupIds: false } } }] });
-        await writeFile(circuit, result.data);
         // Optional static compression for NGINX/CDNs; the regular assets remain available.
         for (const file of await files(output)) {
           if (!/\.(html|css|js|svg|json|xml|txt)$/.test(file)) continue;
@@ -104,7 +111,7 @@ export default function optimizeSite() {
           if (br.length < data.length) await writeFile(file + '.br', br);
         }
         logger.info(`Article images: ${originalBytes.toLocaleString()} → ${optimizedBytes.toLocaleString()} bytes at largest generated sizes; smaller responsive variants also generated.`);
-        logger.info(`Circuit SVG: ${Buffer.byteLength(original)} → ${Buffer.byteLength(result.data)} bytes. Static gzip/Brotli assets generated.`);
+        logger.info('Static gzip/Brotli assets generated.');
       },
     },
   };

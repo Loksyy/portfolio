@@ -6,9 +6,14 @@
   const batchSize = 10000;
   // Initialize visibility before first paint instead of waiting for the game loop.
   buttonUpdate();
+  updatePower();
   // Saves are intentionally ephemeral; avoid serializing the entire game state.
   save = () => {};
+  let previousStatus = '';
   const updateStatus = () => {
+    const state = `${humanFlag}:${paused}`;
+    if (state === previousStatus) return;
+    previousStatus = state;
     toggle.disabled = humanFlag !== 1;
     toggle.setAttribute('aria-pressed', String(paused));
     toggle.textContent = paused ? 'Resume autoplay' : 'Pause autoplay';

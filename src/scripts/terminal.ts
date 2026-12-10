@@ -4,6 +4,9 @@ document.addEventListener('astro:page-load', () => {
   const shell = document.querySelector<HTMLElement>('.site-terminal');
   if (!shell || shell.dataset.initialized) return;
   shell.dataset.initialized = 'true';
+  const pageCache = new Map<string, string>();
+  const requests = new AbortController();
+  document.addEventListener('astro:before-swap', () => requests.abort(), { once: true });
   const output = shell.querySelector<HTMLElement>('.shell-output')!;
   const input = shell.querySelector<HTMLInputElement>('input')!;
   const screen = shell.querySelector<HTMLElement>('.shell-screen')!;
@@ -54,7 +57,9 @@ document.addEventListener('astro:page-load', () => {
     if (entries.length) print(entries.join('\n'));
   }
   async function pageText(url: string) {
-    const response = await fetch(url);
+    const cached = pageCache.get(url);
+    if (cached !== undefined) return cached;
+    const response = await fetch(import.meta.env.BASE_URL.replace(/\/$/, '') + url, { signal: AbortSignal.any([requests.signal, AbortSignal.timeout(10000)]) });
     if (!response.ok) throw new Error('Could not load content. Try again.');
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const content = doc.querySelector('article.markdown') || doc.querySelector('main .home-copy') || doc.querySelector('main');
@@ -68,7 +73,9 @@ document.addEventListener('astro:page-load', () => {
       const text = Array.from(node.childNodes).map(walk).join('');
       return /^(H[1-6]|P|LI|UL|OL|DIV|BLOCKQUOTE|FIGCAPTION|TR)$/.test(node.tagName) ? `\n\n${text.trim()}\n\n` : text;
     };
-    return walk(content).replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    const text = walk(content).replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    pageCache.set(url, text);
+    return text;
   }
   async function run(raw: string) {
     const command = raw.trim();
@@ -115,11 +122,13 @@ document.addEventListener('astro:page-load', () => {
         default: print(`${verb}: command not found. Type help for available commands.`);
       }
     } catch (error) {
-      print(error instanceof Error ? error.message : 'Could not load content. Try again.');
+      if (!requests.signal.aborted) print(error instanceof Error ? error.message : 'Could not load content. Try again.');
     } finally {
       busy = false; input.readOnly = false;
       while (output.children.length > 150) output.firstElementChild?.remove();
-      input.focus({ preventScroll: true }); screen.scrollTop = screen.scrollHeight;
+      if (shell.isConnected && !requests.signal.aborted) {
+        input.focus({ preventScroll: true }); screen.scrollTop = screen.scrollHeight;
+      }
     }
   }
   function complete(): boolean {

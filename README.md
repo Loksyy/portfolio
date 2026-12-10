@@ -52,4 +52,16 @@ Run `npm test` to verify draft exclusion, protection against overwriting article
 
 Serve the generated `dist/` directory through NGINX. Configure `index index.html;` and `try_files $uri $uri/ =404;` in your site configuration. Deploy the contents of `dist/`, not the source repository. Astro and Node are needed only when building.
 
-[GitHub Actions](./.github/workflows/build.yml) builds on pushes and pull requests and saves a downloadable `static-site` artifact. Live VPS deployment is not connected: it needs your target directory and SSH/deployment configuration. No production server is changed by this migration.
+[GitHub Pages deployment](./.github/workflows/deploy.yml) tests, builds, and publishes the site automatically on every push to `master`. The site URL is https://loksyy.github.io/portfolio/. In repository Settings → Pages, the publishing source must be **GitHub Actions**. Failed tests prevent deployment; the previously published site remains live.
+
+To publish an article, edit its Markdown, set `draft: false`, then commit and push to `master`. A local commit alone does not update the website. Draft articles remain available only in local development. The source repository is public, so draft source files are still visible on GitHub even though they are excluded from the website.
+
+Local development and normal builds use `/`. The deployment workflow sets `SITE_BASE` from GitHub Pages settings so navigation, Markdown media, and terminal requests work under `/portfolio/`. To test that build locally in PowerShell:
+
+```powershell
+$env:SITE_BASE = '/portfolio'
+npm test
+Remove-Item Env:SITE_BASE
+```
+
+[Build checks](./.github/workflows/build.yml) also run for pull requests and pushes to other branches, without publishing them. VPS deployment is not connected.

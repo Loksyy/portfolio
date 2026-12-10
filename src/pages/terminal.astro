@@ -25,7 +25,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
 </Layout>
 
 <style>
-  .site-terminal { --accent: #a080bd; --text: #b9b1c2; --muted: #93869f; --border: #302638; --surface: #1b1422; background: #0b080f; color: var(--text); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 16px 48px #0006; font: 14px/1.7 var(--mono); overflow: hidden; transition: border-color 160ms ease; }
+  .site-terminal { --accent: #78608e; --text: #b9b1c2; --muted: #93869f; --border: #302638; --surface: #1b1422; background: #0b080f; color: var(--text); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 16px 48px #0006; font: 14px/1.7 var(--mono); overflow: hidden; transition: border-color 160ms ease; }
   .site-terminal:focus-within { border-color: #574365; }
   .shell-header, .shell-footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 10px 20px; background: #17101e; }
   .shell-header { border-bottom: 1px solid var(--border); color: var(--accent); }
@@ -44,9 +44,9 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .shell-output :global(p) { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .shell-output :global(.command-echo) { color: var(--accent); margin-top: 20px; }
   .shell-footer { border-top: 1px solid var(--border); align-items: center; }
-  .keyboard-hints { display: flex; flex-wrap: wrap; gap: 12px 18px; color: #b09ac5; text-shadow: 0 0 10px #a080bd55; }
+  .keyboard-hints { display: flex; flex-wrap: wrap; gap: 12px 18px; color: #847494; text-shadow: 0 0 10px #78608e55; }
   .keyboard-hints > span { display: inline-flex; align-items: center; gap: 6px; }
-  .keyboard-hints kbd { padding: 2px 6px; border: 1px solid #a080bd66; border-radius: 3px; background: #251a30; color: #c6addd; font: inherit; box-shadow: 0 0 9px #a080bd26, inset 0 0 6px #a080bd0d; text-shadow: 0 0 7px #b48bd577; }
+  .keyboard-hints kbd { padding: 2px 6px; border: 1px solid #78608e66; border-radius: 3px; background: #251a30; color: #9582a6; font: inherit; box-shadow: 0 0 9px #78608e26, inset 0 0 6px #78608e0d; text-shadow: 0 0 7px #8768a077; }
   @media (max-width: 600px) {
     .site-terminal { font-size: 12px; }
     .shell-header, .shell-footer, .shell-screen { padding: 14px; }

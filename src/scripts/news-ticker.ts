@@ -1,7 +1,6 @@
 const ticker = document.querySelector<HTMLElement>('.news-ticker');
 if (ticker) {
   const track = ticker.querySelector<HTMLElement>('.news-track')!;
-  const button = ticker.querySelector<HTMLButtonElement>('.news-pause')!;
   const endpoint = 'https://hacker-news.firebaseio.com/v0/';
   const ttl = 300_000;
   const key = 'hn-ticker-v2';
@@ -20,12 +19,28 @@ if (ticker) {
   const decode = (text: string) => new DOMParser().parseFromString(text, 'text/html').body.textContent || text;
   function render(stories: Story[], time: number) {
     // Avoid replacing a headline while someone is interacting with it.
-    if (showing && (ticker!.matches(':hover') || ticker!.contains(document.activeElement) || ticker!.dataset.paused === 'true')) return;
+    if (showing && (ticker!.matches(':hover') || ticker!.contains(document.activeElement))) return;
     const group = document.createElement('div');
     group.className = 'news-group';
     for (const story of stories) {
       const a = document.createElement('a');
       a.textContent = decode(story.title);
+      a.setAttribute('aria-label', `${a.textContent} (opens in a new tab)`);
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('width', '14');
+      icon.setAttribute('height', '14');
+      icon.setAttribute('fill', 'none');
+      icon.setAttribute('stroke', 'currentColor');
+      icon.setAttribute('stroke-width', '1.7');
+      icon.setAttribute('stroke-linecap', 'round');
+      icon.setAttribute('stroke-linejoin', 'round');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.setAttribute('focusable', 'false');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M15 3h6v6m0-6L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5');
+      icon.append(path);
+      a.append(icon);
       a.href = destination(story);
       a.target = '_blank'; a.rel = 'noopener noreferrer';
       group.append(a);
@@ -37,7 +52,7 @@ if (ticker) {
     track.dataset.ready = 'true';
     track.style.setProperty('--ticker-duration', `${Math.max(60, group.scrollWidth / 35)}s`);
     ticker!.title = `Hacker News top stories · refreshed ${new Date(time).toLocaleTimeString()} · checks every 5 minutes`;
-    showing = true; button.hidden = false;
+    showing = true;
   }
   async function json(path: string) {
     const response = await fetch(endpoint + path, { signal: AbortSignal.timeout(8000) });
@@ -66,13 +81,6 @@ if (ticker) {
       else ticker!.title = 'Showing earlier headlines; feed refresh unavailable.';
     } finally { busy = false; }
   }
-  button.addEventListener('click', () => {
-    const paused = ticker.dataset.paused !== 'true';
-    ticker.dataset.paused = String(paused);
-    button.setAttribute('aria-pressed', String(paused));
-    button.setAttribute('aria-label', paused ? 'Resume headlines' : 'Pause headlines');
-    button.textContent = paused ? '▶' : 'Ⅱ';
-  });
   void refresh();
   // The same DOM node survives Astro navigation. Restore its animation timeline
   // after reparenting so browser animation restarts cannot jump the headlines.

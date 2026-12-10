@@ -21,8 +21,10 @@ Making an online FPS map seemed even easier for me, as if the only requirement w
 
 Obviously its definitely more than that.. as creativity is endless I'm still certain that ultimately, the designers intended the maps to be [fun](https://youtu.be/FdxEUL18ySY).
 
+<div class="image-pair">
 <img src="/media/hl01.png" class="stack">
 <img src="/media/hl04.png" class="stack">
+</div>
 
 Once the emptiness settles in and players are no longer connected, these online refuges strikes us with uneasiness.
 I took the liberty of exploring old maps before writing this article and while going around some areas for nostalgia's sake I just couldnt help but get a sense of dread, it was disturbing to say the least.. Places that were once lively and full of action are now just shallow and eerie.

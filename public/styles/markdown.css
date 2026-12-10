@@ -1,43 +1,277 @@
-.markdown { display: flow-root; font-size: 18px; line-height: 1.85; overflow-wrap: anywhere; }
-.markdown h1, .markdown h2, .markdown h3 { color: #e3deea; line-height: 1.3; letter-spacing: -.025em; }
-.markdown h1 { font-size: clamp(28px, 3vw, 42px); margin: 0 0 16px; }
-.markdown > h2:first-of-type { color: var(--muted); font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0; margin-bottom: 36px; }
-.markdown p { margin: 0 0 24px; }
-.markdown img, .markdown .video { display: block; width: 80%; max-width: 100%; height: auto; margin: 28px auto; border-radius: 4px; }
+﻿/*
+ * ARTICLE SETTINGS
+ * Change these defaults here, or override an individual image in your article:
+ * <img src="/media/example.png" alt="Description"
+ *      class="image-left image-plain" style="--image-width: 180px;">
+ *
+ * Alignment: image-left / image-right (text wraps), image-center (default).
+ * Size: --image-width accepts px, %, or rem. image-small is a shortcut.
+ * Effects: image-plain removes the soft edge fade.
+ * Add <div class="clear-images"></div> to stop text wrapping.
+ */
+.markdown {
+    --article-font-size: 18px;
+    --article-line-height: 1.85;
+    --paragraph-gap: 24px;
+    --default-image-width: 840px;
+    --stack-image-width: 88%;
+    --float-image-width: 180px;
+    --image-gap: 24px;
+    --spotify-width: 480px;
+    --spotify-height: 80px; /* Match the compact Spotify player, without empty space. */
+
+    display: flow-root;
+    font-size: var(--article-font-size);
+    line-height: var(--article-line-height);
+    overflow-wrap: anywhere;
+}
+
+/* Preserve image sizing in the Universal Paperclips article. */
+.markdown[data-article="artificial-intelligence"] {
+    --default-image-width: 420px;
+    --stack-image-width: 44%;
+}
+
+/* HEADINGS AND BODY TEXT */
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+    clear: both;
+    color: #e3deea;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+}
+
+.markdown h1 {
+    font-size: clamp(28px, 3vw, 42px);
+    margin: 0 0 16px;
+}
+
+.markdown h2,
+.markdown h3 {
+    margin: 32px 0 16px;
+}
+
+.markdown > h2:first-of-type {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-bottom: 36px;
+}
+
+.markdown p {
+    margin: 0 0 var(--paragraph-gap);
+}
+
+.markdown em {
+    color: #beb3cc;
+}
+
+/* IMAGES: natural proportions, smaller defaults, no cropping */
 .markdown img {
-    /* Backdrop-style falloff: broad sides, a light top fade, and a deeper bottom fade. */
+    display: block;
+    width: var(--image-width, var(--default-image-width));
+    max-width: 100%;
+    height: auto;
+    margin: var(--image-gap) auto;
     border-radius: 0;
+}
+
+.markdown .image-left {
+    float: left;
+    width: var(--image-width, var(--float-image-width));
+    margin: 0 var(--image-gap) 16px 0;
+}
+
+.markdown .image-right {
+    float: right;
+    width: var(--image-width, var(--float-image-width));
+    margin: 0 0 16px var(--image-gap);
+}
+
+.markdown .image-center {
+    float: none;
+    margin-inline: auto;
+}
+
+.markdown .image-small {
+    width: var(--image-width, 180px);
+}
+
+.markdown .clear-images {
+    clear: both;
+}
+
+.markdown .stack {
+    width: var(--image-width, var(--stack-image-width));
+    display: inline-block;
+    margin: 12px 2%;
+}
+
+.markdown p > img + em {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* BACKDROP FADE: clear center, soft side shading, and a deeper bottom blend.
+ * Transparency blends into the page color; image-plain opts out.
+ * The top stays mostly visible rather than fading equally on every edge. */
+.markdown img:not(.image-plain) {
     --image-mask-sides: linear-gradient(to right,
-        transparent 0%, rgb(0 0 0 / .35) 4%, rgb(0 0 0 / .8) 10%,
-        #000 18%, #000 82%, rgb(0 0 0 / .8) 90%, rgb(0 0 0 / .35) 96%, transparent 100%);
+        transparent 0%, rgb(0 0 0 / .15) 2%, rgb(0 0 0 / .5) 5%,
+        rgb(0 0 0 / .85) 9%, #000 14%, #000 86%,
+        rgb(0 0 0 / .85) 91%, rgb(0 0 0 / .5) 95%,
+        rgb(0 0 0 / .15) 98%, transparent 100%);
     --image-mask-vertical: linear-gradient(to bottom,
-        transparent 0%, rgb(0 0 0 / .65) 4%, #000 12%, #000 55%,
-        rgb(0 0 0 / .9) 65%, rgb(0 0 0 / .6) 77%, rgb(0 0 0 / .2) 90%, transparent 100%);
+        rgb(0 0 0 / .8) 0%, #000 6%, #000 55%,
+        rgb(0 0 0 / .95) 65%, rgb(0 0 0 / .75) 75%,
+        rgb(0 0 0 / .4) 85%, rgb(0 0 0 / .1) 95%, transparent 100%);
     -webkit-mask-image: var(--image-mask-sides), var(--image-mask-vertical);
     mask-image: var(--image-mask-sides), var(--image-mask-vertical);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
 }
-.markdown em { color: #beb3cc; }
-.markdown p > img + em { display: block; text-align: center; font-size: 14px; }
-.markdown blockquote { margin: 24px 0; padding: 12px 24px; border-left: 2px solid var(--accent); background: var(--surface); }
-.markdown blockquote p:last-child { margin: 0; }
-.markdown code, .markdown pre { font-family: var(--mono); font-size: .85em; }
-.markdown pre { padding: 20px; overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; }
-.markdown :not(pre) > code { color: var(--accent); background: var(--surface); padding: 2px 5px; border-radius: 3px; }
-.markdown .image-left { width: 25%; margin: 0 20px 12px 0; float: left; }
-.markdown .image-small { width: 25%; margin: 16px 0; }
-.markdown .stack { width: 44%; display: inline-block; margin: 12px 2%; }
-.markdown .container { display: flex; align-items: center; gap: 20px; margin-block: 24px; }
-.markdown .container p { flex: 1; min-width: 0; }
-.markdown iframe { width: 300px; max-width: 100%; flex-shrink: 0; display: block; margin: 12px auto; border: 1px solid var(--border); border-radius: 4px; }
-.markdown .spotify { margin: 20px auto; }
-.markdown iframe.paperclips-demo { width: 100%; height: 680px; background: white; margin-block: 24px; }
-@media (max-width: 900px) { .markdown .container { flex-direction: column; align-items: stretch; } }
-@media (max-width: 600px) {
-    .markdown { font-size: 17px; }
-    .markdown img, .markdown .video { width: 100%; }
-    .markdown .image-left { width: 40%; }
-    .markdown .image-small { width: 50%; }
-    .markdown .stack { width: 44%; }
+
+/* ARTICLE-SPECIFIC FORMATTING: presentation only; prose stays in Markdown. */
+.markdown[data-article="empty-bsp"] > p > img {
+    width: min(840px, 100%);
+    height: auto;
+    margin-inline: auto;
 }
+
+.markdown .image-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 1040px;
+    margin: 24px auto;
+}
+
+.markdown .image-pair > img {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.markdown[data-article="in-all-arts-and-sciences"] > p:has(> img) {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+}
+
+.markdown[data-article="in-all-arts-and-sciences"] > p > img {
+    float: none;
+    margin-inline: auto;
+}
+
+/* QUOTES AND CODE */
+.markdown blockquote {
+    margin: 24px 0;
+    padding: 12px 24px;
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
+}
+
+.markdown blockquote p:last-child {
+    margin: 0;
+}
+
+.markdown code,
+.markdown pre {
+    font-family: var(--mono);
+    font-size: .85em;
+}
+
+.markdown pre {
+    clear: both;
+    padding: 20px;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.markdown :not(pre) > code {
+    color: var(--accent);
+    background: var(--surface);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* VIDEO AND EMBEDS */
+.markdown .video {
+    display: block;
+    width: 80%;
+    max-width: 100%;
+    height: auto;
+    margin: 28px auto;
+    border-radius: 4px;
+}
+
+/* Legacy media-and-text rows used by existing articles. */
+.markdown .container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-block: 24px;
+}
+
+.markdown .container p {
+    flex: 1;
+    min-width: 0;
+}
+
+.markdown iframe {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    flex-shrink: 0;
+    margin: 12px auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.markdown iframe.spotify {
+    clear: both;
+    width: var(--spotify-width);
+    height: var(--spotify-height);
+    margin: 24px auto;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* Height is measured by the game and updated by the article script.
+ * Do not give this a fixed CSS height or max-height. */
+.markdown iframe.paperclips-demo {
+    clear: both;
+    width: 100%;
+    background: white;
+    margin-block: 24px;
+}
+
+/* SMALL SCREENS: stack floated images above text instead of squeezing it. */
+@media (max-width: 900px) {
+    .markdown .container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 600px) {
+    .markdown {
+        --article-font-size: 17px;
+    }
+
+    .markdown .image-left,
+    .markdown .image-right {
+        float: none;
+        margin: 20px auto;
+    }
+
+    .markdown .video {
+        width: 100%;
+    }
+}
+

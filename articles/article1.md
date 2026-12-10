@@ -8,10 +8,6 @@ tags: []
 draft: false
 ---
 
-# Digital solitude
-
-## Published: 2024-02-29 
-
 ![Image](/media/pulse-kairo.jpg)
 *Pulse (回路, Kairo; "Circuit") 2001*
 

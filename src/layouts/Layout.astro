@@ -23,6 +23,7 @@ const previewImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/med
     <ClientRouter />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/styles/markdown.css`} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -52,15 +53,15 @@ const previewImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/med
   </head>
   <body class:list={{ 'has-news-ticker': !Astro.props.article }}>
     <NewsTicker />
-    <button class="sidebar-toggle" type="button" aria-controls="main-navigation" aria-expanded="true" hidden>
-      <span aria-hidden="true">[ &lt; ]</span><span class="toggle-label">Collapse menu</span>
-    </button>
     <div class="container">
       <nav id="main-navigation" aria-label="Main navigation">
+        <button class="sidebar-toggle" type="button" aria-controls="navigation-links" aria-expanded="true" hidden>
+          <span aria-hidden="true">[ &lt; ]</span><span class="toggle-label">Collapse menu</span>
+        </button>
         <div class="nav-signature" aria-hidden="true"><span>loksy@portfolio</span><small>~/navigation <span class="nav-cursor">_</span></small></div>
-        <ul>
+        <ul id="navigation-links">
           {navigation.map(([id, href, label]) => <li><a href={href} title={label} class:list={{ active: id === active }} aria-current={id === active ? 'page' : undefined} aria-label={label}>
-            <Icon name={id} />{id !== 'terminal' && <span>{label}</span>}
+            <Icon name={id} /><span class:list={{ 'terminal-label': id === 'terminal' }}>{label}</span>
           </a></li>)}
         </ul>
       </nav>

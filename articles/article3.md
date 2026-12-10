@@ -52,4 +52,5 @@ It fascinates me how artists could succeed in the task of capturing certain feel
 As for closing words, I first hesitated in adding more thoughts regarding the albums I cited but leaving things open like this makes space for interpretation and curiosity which is more fun.
 
 
-<iframe class="spotify" style="border-radius:12px" src="https://open.spotify.com/embed/track/2eej8hyValZva7TdN39zeD?utm_source=generator" width="100%" height="150" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<iframe class="spotify" title="Spotify music player" src="https://open.spotify.com/embed/track/2eej8hyValZva7TdN39zeD?utm_source=generator" width="480" height="80" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+

@@ -1664,7 +1664,7 @@ function clipClick(number){
 }
     
 function makeClipper(){  
-    if(funds >= clippperCost){
+    if(funds >= clipperCost){
         clipmakerLevel = clipmakerLevel + 1;
         funds = funds - clipperCost;
         document.getElementById('clipmakerLevel2').innerHTML = clipmakerLevel;

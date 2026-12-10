@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import '../../../public/styles/markdown.css';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   return (await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft)).map(article => ({
@@ -13,10 +12,25 @@ const { Content } = await render(article);
 <Layout active="blog" title={`${article.data.title} — Hollow Thoughts`} description={article.data.description || article.data.title} article>
   <h1>Hollow Thoughts</h1>
   <a class="go-back-link" href="/blog/">Go back to article list</a>
-  <article class="markdown">
+  <article class="markdown" data-article={article.id}>
     <h1>{article.data.title}</h1>
     {article.data.draft && <p>Draft — local preview</p>}
     <h2>Published: <time datetime={article.data.date.toISOString()}>{article.data.date.toISOString().slice(0, 10)}</time></h2>
     <Content />
   </article>
 </Layout>
+<script>
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'paperclips:resize') return;
+    const { height } = event.data;
+    if (typeof height !== 'number' || !Number.isFinite(height) || height <= 0 || height > 100000) return;
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe.paperclips-demo')) {
+      if (event.source === frame.contentWindow) frame.style.height = `${Math.ceil(height) + 2}px`;
+    }
+  });
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLIFrameElement>('iframe.paperclips-demo').forEach(frame => {
+      frame.contentWindow?.postMessage({ type: 'paperclips:measure' }, '*');
+    });
+  });
+</script>

@@ -9,26 +9,11 @@ draft: true
 ---
 
 
-Quote	Appears with
-“‘Impossible’ is a word to be found only in the dictionary of fools. -Napoleon”	Lexical Processing
-“Listening is selecting and interpreting and acting and making decisions -Pauline Oliveros”	Combinatory Harmonics
-“Architecture is the thoughtful making of space. -Louis Kahn”	The Hadwiger Problem
-“You can't invent a design. You recognize it, in the fourth dimension. -D.H. Lawrence”	The Tóth Sausage Conjecture
-“Every commercial transaction has within itself an element of trust. - Kenneth Arrow”	Donkey Space
-“What I have done up to this is nothing. I am only at the beginning of the course I must run.”	Name the battles
-“Activité, activité, vitesse.”	Momentum
-“The object of war is victory, the object of victory is conquest, and the object of conquest is occupation.”	Strategic Attachment
-“There is a joy in danger”	Combat
-“A great building must begin with the unmeasurable, must go through measurable means when it is being designed and in the end must be unmeasurable.”	Monument to the Driftwar Fallen
-“Deep Listening is listening in every possible way to everything possible to hear no matter what you are doing.”	Threnody for the Heroes
-“Never interrupt your enemy when he is making a mistake.”	Glory
+When I first started writing this article, I had somewhat a different approach in mind because back then, when ChatGPT got released, lots of people had a misconception of its functional capability, labeling it merely a powerful search engine. People could not understand the technological breakthrough behind it or predict the exponential leap in discoveries and productivity that was born from it. But as time went by, people started "nooticing" how AI has been affecting the mundane things of everyday life more, subjects such as job markets or entertainment were very relevant, but the most blatant one is how the AI boom detonated a nuke of [slop](https://en.wikipedia.org/wiki/AI_slop) all over the internet.
 
+As of right now, my  [Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis) has been resolved.
 
-
-The constant exposure of anti AI stances all over the internet has gotten to an insufferable point, and it seems to mainly come from individuals who have never grasped the incredible technological breakthrough.
-
-Some believes that the [LLMs](https://en.wikipedia.org/wiki/Large_language_model) are just some sort of advanced search engines, some mainly focus on
-
+<img src="/media/DoAndroidsDream.png" alt="Do Androids Dream of Electric Sheep?" class="image-left image-plain" style="--image-width: 180px;">
 
 
 [Universal Paperclips](https://www.decisionproblem.com/paperclips/index2.html) is an idle game (clicker game / incremental game) developped by Frank Lantz in 2017 which consists solely on producing paperclips.
@@ -37,10 +22,15 @@ You start playing the game by clicking on the "Make Paperclip" button, clicking 
 Earning more money allows you to get more upgrades to optimize your paperclips output, for example : buying AutoClippers will produce x1 paperclip per second automatically for you.
 
 
+“‘Impossible’ is a word to be found only in the dictionary of fools. -Napoleon”	Lexical Processing
+“Listening is selecting and interpreting and acting and making decisions -Pauline Oliveros”	Combinatory Harmonics
+“What I have done up to this is nothing. I am only at the beginning of the course I must run.”	Name the battles
+“The object of war is victory, the object of victory is conquest, and the object of conquest is occupation.”	Strategic Attachment
+“A great building must begin with the unmeasurable, must go through measurable means when it is being designed and in the end must be unmeasurable.”	Monument to the Driftwar Fallen
 
 ## Watch the paperclips grow
 
-This accelerated demo produces 10,000 paperclips every second, with wire supplied for each automatic batch. You can still make clips, adjust prices, and buy upgrades yourself. Pause autoplay to take over while the game keeps running. Automatic production stops when you advance beyond the opening human economy. Progress resets when you reload.
+> This accelerated demo adds 10,000 paperclips every second, with wire supplied for each automatic batch. It adjusts prices, buys production and marketing upgrades, allocates computing resources, and researches available projects using earned resources. You can still interact with the game; pause autoplay to take over while the game keeps running. Major phase changes stay manual, and autoplay stops if you leave the opening human economy. Progress resets when you reload the page.
 
 <iframe class="paperclips-demo" src="/demos/paperclips.html" title="Universal Paperclips — automatically played demo" loading="lazy" sandbox="allow-scripts" height="680"></iframe>
 

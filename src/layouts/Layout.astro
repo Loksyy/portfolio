@@ -15,6 +15,7 @@ const navigation = [
   ['blog', '/blog/', 'BLOG'], ['terminal', '/terminal/', 'Terminal'],
   ['site', '/links/', 'LINKS'],
 ];
+const previewImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/media/site-preview.jpg`, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,6 +28,16 @@ const navigation = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={Astro.props.article ? 'article' : 'website'} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Yacine EL MAHDI's portfolio homepage, with purple WELCOME text and sidebar navigation." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={previewImage} />
+    <meta name="twitter:image:alt" content="Yacine EL MAHDI's portfolio homepage." />
     <script is:inline define:vars={{ basePath: import.meta.env.BASE_URL }}>
       try {
         if (localStorage.getItem('sidebar-hidden') === 'true') document.documentElement.dataset.sidebarHidden = 'true';

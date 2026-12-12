@@ -2,18 +2,23 @@
 title: "The ultimate invention"
 date: 2025-05-10
 slug: artificial-intelligence
-description: "Artificial intelligence and  "
+description: "A simple idle game about producing paperclips and artificial intelligence. "
 tags: []
 cover: /media/lastqstbyfernandovaldivia.png
 draft: true
 ---
 
 
+<figure class="image-left" style="--image-width: 350px;">
+  <img src="/media/DoAndroidsDream.png" alt="Do Androids Dream of Electric Sheep?" class="image-plain">
+  <figcaption>Do Androids Dream of Electric Sheep? by Philippe K.Dick</figcaption>
+</figure>
+
+
 When I first started writing this article, I had somewhat a different approach in mind because back then, when ChatGPT got released, lots of people had a misconception of its functional capability, labeling it merely a powerful search engine. People could not understand the technological breakthrough behind it or predict the exponential leap in discoveries and productivity that was born from it. But as time went by, people started "nooticing" how AI has been affecting the mundane things of everyday life more, subjects such as job markets or entertainment were very relevant, but the most blatant one is how the AI boom detonated a nuke of [slop](https://en.wikipedia.org/wiki/AI_slop) all over the internet.
 
 As of right now, my  [Riemann hypothesis](https://en.wikipedia.org/wiki/Riemann_hypothesis) has been resolved.
 
-<img src="/media/DoAndroidsDream.png" alt="Do Androids Dream of Electric Sheep?" class="image-left image-plain" style="--image-width: 180px;">
 
 
 [Universal Paperclips](https://www.decisionproblem.com/paperclips/index2.html) is an idle game (clicker game / incremental game) developped by Frank Lantz in 2017 which consists solely on producing paperclips.

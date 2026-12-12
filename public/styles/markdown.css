@@ -110,7 +110,22 @@
     margin: 12px 2%;
 }
 
-.markdown p > img + em {
+.markdown figure {
+    max-width: 100%;
+}
+
+.markdown figure > img {
+    width: 100%;
+    margin: 0 0 8px;
+}
+
+.markdown figcaption {
+    color: #beb3cc;
+    font-style: italic;
+}
+
+.markdown p > img + em,
+.markdown figcaption {
     display: block;
     text-align: center;
     font-size: 14px;
